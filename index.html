@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ДокФлоу — система юридически значимого ЭДО</title>
+<meta name="description" content="ДокФлоу — электронный документооборот: согласование, подписание, архив и интеграция с 1С. Документы подписываются быстрее, чем остывает кофе." />
+<style>
+/* === MWS DESIGN tokens (inline, no external assets) === */
+:root{
+  --const-palette-greyscale-000:#FFFFFF; --const-palette-greyscale-100:#F2F3F7;
+  --const-palette-greyscale-200:#E2E5EB; --const-palette-greyscale-300:#BBC1C7;
+  --const-palette-greyscale-400:#969FA8; --const-palette-greyscale-500:#626C77;
+  --const-palette-greyscale-600:#434A51; --const-palette-greyscale-700:#2C3135;
+  --const-palette-greyscale-800:#1D2023; --const-palette-greyscale-900:#000000;
+  --const-spacing-01:0px; --const-spacing-02:2px; --const-spacing-03:4px;
+  --const-spacing-04:8px; --const-spacing-05:12px; --const-spacing-06:16px;
+  --const-spacing-07:20px; --const-spacing-08:24px; --const-spacing-09:32px;
+  --const-spacing-10:36px; --const-spacing-11:40px; --const-spacing-12:48px;
+  --const-spacing-13:64px; --const-spacing-14:80px;
+  --const-radius-01:8px; --const-radius-02:12px; --const-radius-03:16px;
+  --const-radius-04:20px; --const-radius-05:24px; --const-radius-06:32px;
+  --const-radius-09:64px;
+  --const-typography-family-wide:"MTS Wide",sans-serif;
+  --const-typography-family-compact:"MTS Compact",sans-serif;
+  --const-typography-family-text:"MTS Text",sans-serif;
+  --sys-typography-size-promo-1:4.5rem; --sys-typography-size-promo-2:3.5rem;
+  --sys-typography-size-promo-3:2.75rem; --sys-typography-size-promo-4:2.25rem;
+  --sys-typography-size-header-h1:2.25rem; --sys-typography-size-header-h2:2rem;
+  --sys-typography-size-header-h3:1.5rem; --sys-typography-size-header-h4:1.25rem;
+  --sys-typography-size-paragraph-p1:1.5rem; --sys-typography-size-paragraph-p2:1.25rem;
+  --sys-typography-size-paragraph-p3:1.0625rem; --sys-typography-size-paragraph-p4:.875rem;
+  --sys-typography-size-caption-c1:.75rem; --sys-typography-size-caption-c2:.625rem;
+  --sys-typography-lineHeight-promo-2:2.75rem; --sys-typography-lineHeight-promo-3:3.5rem;
+  --sys-typography-lineHeight-header-h1:2.5rem; --sys-typography-lineHeight-header-h2:2.25rem;
+  --sys-typography-lineHeight-header-h3:2rem; --sys-typography-lineHeight-header-h4:1.5rem;
+  --sys-typography-lineHeight-paragraph-p1:2rem; --sys-typography-lineHeight-paragraph-p2:1.75rem;
+  --sys-typography-lineHeight-paragraph-p3:1.5rem; --sys-typography-lineHeight-paragraph-p4:1.25rem;
+  --sys-typography-lineHeight-caption-c1:1rem;
+  --sys-background-primary:#FFFFFF; --sys-background-lower:#F2F3F7;
+  --sys-background-secondary:#F2F3F7; --sys-background-secondaryElevated:#FFFFFF;
+  --sys-background-primaryElevated:#FFFFFF; --sys-background-stroke:rgba(188,195,208,.5);
+  --sys-background-inverted:#1D2023; --sys-background-bar:rgba(255,255,255,.88);
+  --sys-background-activeSoft:#C7E1FF; --sys-background-positiveSoft:#BEF4BD;
+  --sys-background-warningSoft:#FAE89E; --sys-background-negativeSoft:#FCD4C9;
+  --sys-text-primary:#1D2023; --sys-text-secondary:#626C77; --sys-text-tertiary:#969FA8;
+  --sys-text-inverted:#FAFAFA; --sys-text-primaryLink:#0070E5;
+  --sys-text-positiveStrong:#007502; --sys-text-warningStrong:#806000;
+  --sys-text-negativeStrong:#AD3400; --sys-text-activeStrong:#005CBD;
+  --sys-controls-primaryActive:#FF0032; --sys-controls-secondaryActive:#1D2023;
+  --sys-controls-stroke:#8D969F; --sys-controls-hoverPrimary:rgba(188,195,208,.4);
+  --sys-accent-active:#007CFF; --sys-accent-positive:#26CD58;
+  --sys-accent-warning:#FAC031; --sys-accent-negative:#F95721;
+  --sys-brand-MTSRed:#FF0032;
+  --sys-ecosystemBackground-AI:linear-gradient(263.75deg,#994BFF .49%,#C09AFF 99.05%);
+  --sys-ecosystemText-AI:linear-gradient(263.75deg,#785BC2 .49%,#9941FF 99.05%);
+  --const-shadow-01:0 1px 2px rgba(29,32,35,.06),0 2px 8px rgba(29,32,35,.05);
+  --const-shadow-02:0 4px 12px rgba(29,32,35,.10);
+  --const-shadow-05:0 12px 40px rgba(29,32,35,.18);
+}
+[data-theme="dark"]{
+  --sys-background-primary:#000000; --sys-background-lower:#000000;
+  --sys-background-secondary:rgba(98,108,119,.25); --sys-background-secondaryElevated:rgba(98,108,119,.25);
+  --sys-background-primaryElevated:#1D2023; --sys-background-stroke:rgba(127,140,153,.35);
+  --sys-background-inverted:#FFFFFF; --sys-background-bar:rgba(0,0,0,.7);
+  --sys-background-activeSoft:#283F61; --sys-background-positiveSoft:#324E37;
+  --sys-background-warningSoft:#48442E; --sys-background-negativeSoft:#5B342E;
+  --sys-text-primary:#FAFAFA; --sys-text-secondary:#969FA8; --sys-text-tertiary:#626C77;
+  --sys-text-inverted:#1D2023; --sys-text-primaryLink:#45B6FC;
+  --sys-text-positiveStrong:#8CF2A2; --sys-text-warningStrong:#FAEE9E;
+  --sys-text-negativeStrong:#FFB79E; --sys-text-activeStrong:#88CFFF;
+  --sys-controls-secondaryActive:#FFFFFF; --sys-controls-stroke:#636B72;
+  --sys-accent-active:#45B6FC; --sys-accent-positive:#74DF8B;
+  --sys-accent-warning:#FAD67D; --sys-accent-negative:#FA8A64;
+  --sys-ecosystemText-AI:linear-gradient(263.75deg,#B781F5 .49%,#BBAFFF 99.05%);
+  --const-shadow-01:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3);
+  --const-shadow-02:0 4px 12px rgba(0,0,0,.5);
+  --const-shadow-05:0 12px 40px rgba(0,0,0,.7);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--sys-background-primary);color:var(--sys-text-primary);
+  font-family:var(--const-typography-family-text);
+  font-size:var(--sys-typography-size-paragraph-p3);
+  line-height:var(--sys-typography-lineHeight-paragraph-p3);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+.page{max-width:1200px;margin:0 auto;padding:0 var(--const-spacing-08)}
+.stack{display:flex;flex-direction:column;gap:var(--const-spacing-08)}
+.row{display:flex;gap:var(--const-spacing-06);align-items:center;flex-wrap:wrap}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--const-spacing-08)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--const-spacing-08)}
+.grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--const-spacing-08)}
+section{padding:var(--const-spacing-13) 0;scroll-margin-top:80px}
+
+/* Typography */
+.promo-2{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-promo-2);line-height:var(--sys-typography-lineHeight-promo-2);font-weight:400;letter-spacing:-.01em}
+.h1{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-header-h1);line-height:var(--sys-typography-lineHeight-header-h1);font-weight:500;margin:0}
+.h2{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-header-h2);line-height:var(--sys-typography-lineHeight-header-h2);font-weight:500;margin:0}
+.h3{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-header-h3);line-height:var(--sys-typography-lineHeight-header-h3);font-weight:500;margin:0}
+.h4{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-header-h4);line-height:var(--sys-typography-lineHeight-header-h4);font-weight:500;margin:0}
+.p1{font-size:var(--sys-typography-size-paragraph-p1);line-height:var(--sys-typography-lineHeight-paragraph-p1);margin:0}
+.p2{font-size:var(--sys-typography-size-paragraph-p2);line-height:var(--sys-typography-lineHeight-paragraph-p2);margin:0}
+.p3{font-size:var(--sys-typography-size-paragraph-p3);line-height:var(--sys-typography-lineHeight-paragraph-p3);margin:0}
+.p4{font-size:var(--sys-typography-size-paragraph-p4);line-height:var(--sys-typography-lineHeight-paragraph-p4);margin:0}
+.c1{font-size:var(--sys-typography-size-caption-c1);line-height:var(--sys-typography-lineHeight-caption-c1);margin:0}
+.muted{color:var(--sys-text-secondary)}
+.eyebrow{font-size:var(--sys-typography-size-paragraph-p4);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--sys-brand-MTSRed);margin:0}
+.ai-text{background:var(--sys-ecosystemText-AI);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Header */
+.header{
+  position:sticky;top:0;z-index:50;background:var(--sys-background-bar);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--sys-background-stroke);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--const-spacing-08);padding:var(--const-spacing-05) var(--const-spacing-08);max-width:1200px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:var(--const-spacing-04);text-decoration:none;color:var(--sys-text-primary)}
+.logo-mark{width:36px;height:36px;border-radius:var(--const-radius-02);background:var(--sys-brand-MTSRed);display:grid;place-items:center;color:#fff;font-family:var(--const-typography-family-wide);font-size:1.15rem;font-weight:500}
+.logo-name{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-header-h4);font-weight:500}
+.nav{display:flex;gap:var(--const-spacing-07)}
+.nav a{color:var(--sys-text-secondary);text-decoration:none;font-size:var(--sys-typography-size-paragraph-p4)}
+.nav a:hover{color:var(--sys-text-primary);text-decoration:underline}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--const-spacing-04);
+  height:44px;padding:0 var(--const-spacing-07);border-radius:var(--const-radius-02);
+  font-family:var(--const-typography-family-text);font-size:var(--sys-typography-size-paragraph-p3);
+  font-weight:500;cursor:pointer;border:0;transition:filter .15s ease,background .15s ease,transform .1s ease;
+  text-decoration:none;white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--sys-controls-primaryActive);color:#FFFFFF}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-secondary{background:var(--sys-background-secondaryElevated);color:var(--sys-text-primary);border:1px solid var(--sys-background-stroke)}
+.btn-secondary:hover{background:var(--sys-background-lower)}
+.btn-lg{height:52px;padding:0 var(--const-spacing-09);font-size:var(--sys-typography-size-paragraph-p2)}
+.theme-toggle{
+  width:44px;height:44px;border-radius:var(--const-radius-02);border:1px solid var(--sys-background-stroke);
+  background:var(--sys-background-secondaryElevated);cursor:pointer;font-size:1.15rem;color:var(--sys-text-primary);
+}
+
+/* Hero */
+.hero{padding:var(--const-spacing-14) 0 var(--const-spacing-13)}
+.hero h1{max-width:15ch}
+.hero .p1{max-width:44ch}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--const-spacing-08);margin-top:var(--const-spacing-11)}
+.stat .num{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-promo-3);line-height:var(--sys-typography-lineHeight-promo-3);font-weight:400;font-variant-numeric:tabular-nums}
+.stat .lbl{color:var(--sys-text-secondary)}
+
+/* Cards */
+.card{
+  background:var(--sys-background-secondaryElevated);border:1px solid var(--sys-background-stroke);
+  border-radius:var(--const-radius-03);padding:var(--const-spacing-08);box-shadow:var(--const-shadow-01);
+}
+.card .icon{width:48px;height:48px;border-radius:var(--const-radius-02);display:grid;place-items:center;font-size:1.4rem;background:var(--sys-background-activeSoft)}
+.card:hover{box-shadow:var(--const-shadow-02)}
+
+/* Before/After */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--const-spacing-08)}
+.ba-col{border-radius:var(--const-radius-04);padding:var(--const-spacing-09)}
+.ba-before{background:var(--sys-background-negativeSoft)}
+.ba-after{background:var(--sys-background-positiveSoft)}
+.ba-col ul{margin:var(--const-spacing-06) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--const-spacing-05)}
+.ba-col li{display:flex;gap:var(--const-spacing-04);align-items:baseline}
+.ba-before li{color:var(--sys-text-negativeStrong)}
+.ba-after li{color:var(--sys-text-positiveStrong)}
+
+/* Demo */
+.demo-shell{background:var(--sys-background-secondaryElevated);border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-05);box-shadow:var(--const-shadow-05);overflow:hidden}
+.demo-topbar{display:flex;align-items:center;gap:var(--const-spacing-04);padding:var(--const-spacing-05) var(--const-spacing-07);border-bottom:1px solid var(--sys-background-stroke);background:var(--sys-background-lower)}
+.dot{width:10px;height:10px;border-radius:50%}
+.demo-body{padding:var(--const-spacing-09)}
+.doc-card{display:flex;align-items:center;justify-content:space-between;gap:var(--const-spacing-06);padding:var(--const-spacing-07);border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-03);background:var(--sys-background-primary)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--const-spacing-05);margin:var(--const-spacing-08) 0}
+.stage{display:flex;flex-direction:column;gap:var(--const-spacing-04);align-items:flex-start;padding:var(--const-spacing-06);border-radius:var(--const-radius-02);border:1px dashed var(--sys-controls-stroke);transition:all .3s ease}
+.stage .s-ico{font-size:1.3rem;filter:grayscale(1);opacity:.45;transition:all .3s ease}
+.stage.done{border:1px solid var(--sys-accent-positive);background:var(--sys-background-positiveSoft)}
+.stage.done .s-ico{filter:none;opacity:1}
+.stage.active{border:1px solid var(--sys-brand-MTSRed);background:var(--sys-background-primary);box-shadow:var(--const-shadow-02);animation:pulse 1.2s ease-in-out infinite}
+.stage.active .s-ico{filter:none;opacity:1}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.demo-log{margin-top:var(--const-spacing-07);border-top:1px solid var(--sys-background-stroke);padding-top:var(--const-spacing-06);display:flex;flex-direction:column;gap:var(--const-spacing-04);min-height:96px}
+.log-line{display:flex;gap:var(--const-spacing-05);align-items:baseline;animation:fadeIn .4s ease}
+.log-line .t{color:var(--sys-text-tertiary);font-variant-numeric:tabular-nums;white-space:nowrap}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Status pills */
+.status{display:inline-flex;align-items:center;gap:var(--const-spacing-03);padding:2px var(--const-spacing-05);border-radius:var(--const-radius-09);font-size:var(--sys-typography-size-caption-c1);line-height:var(--sys-typography-lineHeight-caption-c1);white-space:nowrap}
+.status-neutral{background:var(--sys-background-secondary);color:var(--sys-text-secondary)}
+.status-active{background:var(--sys-background-activeSoft);color:var(--sys-text-activeStrong)}
+.status-positive{background:var(--sys-background-positiveSoft);color:var(--sys-text-positiveStrong)}
+.status-warning{background:var(--sys-background-warningSoft);color:var(--sys-text-warningStrong)}
+
+/* Calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--const-spacing-09);align-items:stretch}
+.slider-block{display:flex;flex-direction:column;gap:var(--const-spacing-04);margin-bottom:var(--const-spacing-08)}
+.slider-row{display:flex;justify-content:space-between;align-items:baseline}
+input[type="range"]{width:100%;accent-color:var(--sys-brand-MTSRed);height:28px;cursor:pointer}
+.calc-result{background:var(--sys-background-inverted);color:var(--sys-text-inverted);border-radius:var(--const-radius-04);padding:var(--const-spacing-09);display:flex;flex-direction:column;justify-content:center;gap:var(--const-spacing-05)}
+.calc-result .big{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-promo-3);line-height:var(--sys-typography-lineHeight-promo-3);font-weight:400;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .calc-result{background:var(--sys-background-secondaryElevated);color:var(--sys-text-primary)}
+
+/* Steps */
+.step{display:grid;grid-template-columns:64px 1fr;gap:var(--const-spacing-07);align-items:start}
+.step-num{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-header-h2);color:var(--sys-text-tertiary);font-weight:400}
+.step-line{border-left:1px solid var(--sys-background-stroke);margin-left:var(--const-spacing-06)}
+
+/* Pricing */
+.price{font-family:var(--const-typography-family-wide);font-size:var(--sys-typography-size-promo-4);font-weight:400;font-variant-numeric:tabular-nums}
+.plan-popular{border:2px solid var(--sys-brand-MTSRed);position:relative}
+.plan-popular .badge-pop{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--sys-brand-MTSRed);color:#fff;padding:4px var(--const-spacing-06);border-radius:var(--const-radius-09);font-size:var(--sys-typography-size-caption-c1);white-space:nowrap}
+.plan ul{margin:var(--const-spacing-07) 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--const-spacing-05)}
+.plan li{display:flex;gap:var(--const-spacing-04);align-items:baseline}
+.plan li::before{content:"✓";color:var(--sys-accent-positive);font-weight:700}
+
+/* FAQ */
+.faq-item{border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-03);background:var(--sys-background-secondaryElevated);margin-bottom:var(--const-spacing-05)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--const-spacing-06);padding:var(--const-spacing-07);background:none;border:0;cursor:pointer;font-family:var(--const-typography-family-text);font-size:var(--sys-typography-size-paragraph-p3);font-weight:500;color:var(--sys-text-primary);text-align:left}
+.faq-q .chev{transition:transform .25s ease;color:var(--sys-text-secondary)}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a-inner{padding:0 var(--const-spacing-07) var(--const-spacing-07);color:var(--sys-text-secondary)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--const-spacing-06)}
+.field{display:flex;flex-direction:column;gap:var(--const-spacing-04)}
+.field label{font-size:var(--sys-typography-size-paragraph-p4);color:var(--sys-text-secondary)}
+.field input,.field textarea{
+  height:44px;border:1px solid var(--sys-controls-stroke);border-radius:var(--const-radius-02);
+  padding:0 var(--const-spacing-05);font-family:var(--const-typography-family-text);
+  font-size:var(--sys-typography-size-paragraph-p3);color:var(--sys-text-primary);
+  background:var(--sys-background-primary);outline:none;transition:border-color .15s ease;
+}
+.field textarea{height:auto;min-height:96px;padding:var(--const-spacing-05);resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--sys-brand-MTSRed)}
+.field input.invalid{border-color:var(--sys-accent-negative)}
+.field .err{color:var(--sys-text-negativeStrong);font-size:var(--sys-typography-size-caption-c1);display:none}
+.field.invalid .err{display:block}
+.form-note{color:var(--sys-text-tertiary)}
+
+/* Footer */
+.footer{border-top:1px solid var(--sys-background-stroke);padding:var(--const-spacing-11) 0;background:var(--sys-background-lower)}
+.footer a{color:var(--sys-text-primaryLink);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:var(--const-spacing-08);left:50%;transform:translateX(-50%) translateY(120%);
+  background:var(--sys-background-inverted);color:var(--sys-text-inverted);
+  padding:var(--const-spacing-06) var(--const-spacing-08);border-radius:var(--const-radius-03);
+  box-shadow:var(--const-shadow-05);display:flex;gap:var(--const-spacing-05);align-items:center;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:100;max-width:min(92vw,480px);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.stage.active{animation:none}}
+
+/* Responsive */
+@media (max-width:960px){
+  .grid-3,.grid-6,.hero-stats{grid-template-columns:repeat(2,1fr)}
+  .calc{grid-template-columns:1fr}
+  .ba-grid{grid-template-columns:1fr}
+  .nav{display:none}
+}
+@media (max-width:640px){
+  .grid-3,.grid-6,.hero-stats,.grid-2,.form-grid{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .promo-2{font-size:var(--sys-typography-size-header-h1);line-height:var(--sys-typography-lineHeight-header-h1)}
+  section{padding:var(--const-spacing-11) 0}
+  .header-inner{padding:var(--const-spacing-04) var(--const-spacing-06)}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="ДокФлоу — на главную">
+      <span class="logo-mark">Д</span>
+      <span class="logo-name">ДокФлоу</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#demo">Демо</a>
+      <a href="#features">Возможности</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="row" style="gap:var(--const-spacing-04)">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Светлая/тёмная тема">🌙</button>
+      <a class="btn btn-primary" href="#contact">Получить демо</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="page stack" style="gap:var(--const-spacing-08)">
+      <p class="eyebrow">Система электронного документооборота</p>
+      <h1 class="promo-2">Документы подписываются <span class="ai-text">быстрее, чем остывает кофе</span></h1>
+      <p class="p1 muted">ДокФлоу — юридически значимый ЭДО: согласование, подписание и архив документов в одном окне. Без бумаги, курьеров и «оригинал потерялся».</p>
+      <div class="row">
+        <a class="btn btn-primary btn-lg" href="#contact">Получить демо на 14 дней</a>
+        <a class="btn btn-secondary btn-lg" href="#calc">Рассчитать экономию</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num" data-count="1200000" data-suffix="">0</div><p class="c1 lbl">документов подписано клиентами</p></div>
+        <div class="stat"><div class="num" data-count="340000" data-suffix="">0</div><p class="c1 lbl">часов рабочего времени сэкономлено</p></div>
+        <div class="stat"><div class="num" data-count="5" data-suffix="×">0</div><p class="c1 lbl">быстрее согласование по сравнению с бумагой</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINS / BEFORE-AFTER -->
+  <section id="pains">
+    <div class="page stack">
+      <div class="stack reveal" style="gap:var(--const-spacing-05)">
+        <p class="eyebrow">Знакомая ситуация?</p>
+        <h2 class="h2">Бумажный документооборот съедает деньги и нервы</h2>
+      </div>
+      <div class="ba-grid reveal">
+        <div class="ba-col ba-before">
+          <h3 class="h3">До ДокФлоу</h3>
+          <ul>
+            <li><span>✕</span><span>Договор едет к контрагенту курьером — 3 дня в одну сторону</span></li>
+            <li><span>✕</span><span>Подпись «зависает» на согласовании неделю</span></li>
+            <li><span>✕</span><span>Оригинал потерялся в архиве — ищете третий день</span></li>
+            <li><span>✕</span><span>Печать, скан, отправка — 40 минут на один документ</span></li>
+            <li><span>✕</span><span>Кабинет под папки и шкафы под папки</span></li>
+          </ul>
+        </div>
+        <div class="ba-col ba-after">
+          <h3 class="h3">С ДокФлоу</h3>
+          <ul>
+            <li><span>✓</span><span>Документ у контрагента за 30 секунд — по роумингу ЭДО</span></li>
+            <li><span>✓</span><span>Маршрут согласования с дедлайнами и напоминаниями</span></li>
+            <li><span>✓</span><span>Любой оригинал находится поиском за секунду</span></li>
+            <li><span>✓</span><span>Подписание в один клик — с компьютера или телефона</span></li>
+            <li><span>✓</span><span>Архив в облаке, кабинет освобождён под переговорку</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DEMO -->
+  <section id="demo">
+    <div class="page stack">
+      <div class="stack reveal" style="gap:var(--const-spacing-05)">
+        <p class="eyebrow">Живое демо</p>
+        <h2 class="h2">Посмотрите, как проходит согласование</h2>
+        <p class="p3 muted">Нажмите «Запустить согласование» — и договор № 147 пройдёт путь от черновика до подписанного оригинала прямо на ваших глазах.</p>
+      </div>
+      <div class="demo-shell reveal">
+        <div class="demo-topbar">
+          <span class="dot" style="background:var(--sys-accent-negative)"></span>
+          <span class="dot" style="background:var(--sys-accent-warning)"></span>
+          <span class="dot" style="background:var(--sys-accent-positive)"></span>
+          <span class="c1 muted" style="margin-left:var(--const-spacing-04)">ДокФлоу · Рабочий стол · Входящие документы</span>
+        </div>
+        <div class="demo-body">
+          <div class="doc-card">
+            <div class="stack" style="gap:var(--const-spacing-03)">
+              <span class="h4">Договор поставки № 147</span>
+              <span class="c1 muted">ООО «Ромашка» → ООО «Василёк» · 2,4 МБ</span>
+            </div>
+            <span class="status status-neutral" id="docStatus">Черновик</span>
+          </div>
+          <div class="stages" id="stages">
+            <div class="stage" data-stage="0"><span class="s-ico">📄</span><span class="p4"><strong>01 · Создан</strong><br><span class="muted">черновик загружен</span></span></div>
+            <div class="stage" data-stage="1"><span class="s-ico">👁️</span><span class="p4"><strong>02 · На согласовании</strong><br><span class="muted">юрист + бухгалтер</span></span></div>
+            <div class="stage" data-stage="2"><span class="s-ico">✅</span><span class="p4"><strong>03 · Согласован</strong><br><span class="muted">замечаний нет</span></span></div>
+            <div class="stage" data-stage="3"><span class="s-ico">✍️</span><span class="p4"><strong>04 · Подписан</strong><br><span class="muted">КЭП обеих сторон</span></span></div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" id="demoBtn" type="button">▶ Запустить согласование</button>
+            <button class="btn btn-secondary" id="demoReset" type="button">Сбросить</button>
+          </div>
+          <div class="demo-log" id="demoLog" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="page stack">
+      <div class="stack reveal" style="gap:var(--const-spacing-05)">
+        <p class="eyebrow">Возможности</p>
+        <h2 class="h2">Всё, что нужно для безбумажного офиса</h2>
+      </div>
+      <div class="grid-6">
+        <article class="card stack reveal" style="gap:var(--const-spacing-05)">
+          <span class="icon">⚖️</span>
+          <h3 class="h4">Юридически значимо</h3>
+          <p class="p4 muted">Квалифицированная электронная подпись и маркировка времени. Документ равносилен бумажному с «мокрой» печатью — по 63-ФЗ.</p>
+        </article>
+        <article class="card stack reveal" style="gap:var(--const-spacing-05)">
+          <span class="icon">🔗</span>
+          <h3 class="h4">Интеграция с 1С и СЭД</h3>
+          <p class="p4 muted">Готовые модули для 1С, SAP, Directum и ELMA. Документы уходят на подписание прямо из учётной системы.</p>
+        </article>
+        <article class="card stack reveal" style="gap:var(--const-spacing-05)">
+          <span class="icon">🌐</span>
+          <h3 class="h4">Роуминг с операторами ЭДО</h3>
+          <p class="p4 muted">Обменивайтесь документами с клиентами Диадока, СБИС и Контура — контрагенту не нужно переходить к вам.</p>
+        </article>
+        <article class="card stack reveal" style="gap:var(--const-spacing-05)">
+          <span class="icon">🗄️</span>
+          <h3 class="h4">Архив с поиском</h3>
+          <p class="p4 muted">Бессрочное хранение, полнотекстовый поиск по содержимому и реквизитам. Любой оригинал — за секунду.</p>
+        </article>
+        <article class="card stack reveal" style="gap:var(--const-spacing-05)">
+          <span class="icon">📱</span>
+          <h3 class="h4">Мобильная подпись</h3>
+          <p class="p4 muted">Подписывайте документы с телефона: усиленная подпись без токена — по облачной КЭП.</p>
+        </article>
+        <article class="card stack reveal" style="gap:var(--const-spacing-05)">
+          <span class="icon">🧩</span>
+          <h3 class="h4">Шаблоны и маршруты</h3>
+          <p class="p4 muted">Типовые маршруты согласования, автоподстановка реквизитов и напоминания о дедлайнах.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calc">
+    <div class="page stack">
+      <div class="stack reveal" style="gap:var(--const-spacing-05)">
+        <p class="eyebrow">Калькулятор экономии</p>
+        <h2 class="h2">Сколько вы теряете на бумаге?</h2>
+        <p class="p3 muted">Подвигайте ползунки — расчёт обновляется мгновенно.</p>
+      </div>
+      <div class="calc reveal">
+        <div class="card">
+          <div class="slider-block">
+            <div class="slider-row"><label class="p4" for="rDocs">Документов в месяц</label><span class="p4" style="font-weight:500" id="vDocs">250</span></div>
+            <input type="range" id="rDocs" min="10" max="2000" step="10" value="250" />
+          </div>
+          <div class="slider-block">
+            <div class="slider-row"><label class="p4" for="rCost">Стоимость бумажного документа, ₽</label><span class="p4" style="font-weight:500" id="vCost">120</span></div>
+            <input type="range" id="rCost" min="30" max="500" step="10" value="120" />
+          </div>
+          <div class="slider-block" style="margin-bottom:0">
+            <div class="slider-row"><label class="p4" for="rPeople">Сотрудников на документообороте</label><span class="p4" style="font-weight:500" id="vPeople">5</span></div>
+            <input type="range" id="rPeople" min="1" max="50" step="1" value="5" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <span class="c1" style="opacity:.7">Экономия в год</span>
+          <span class="big" id="calcYear">0 ₽</span>
+          <span class="p4" style="opacity:.7" id="calcHours">— часов освобождается у команды</span>
+          <span class="p4" style="opacity:.7">Экономия включает бумагу, печать, доставку и до 60% ручных операций</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <div class="page stack">
+      <div class="stack reveal" style="gap:var(--const-spacing-05)">
+        <p class="eyebrow">Внедрение</p>
+        <h2 class="h2">От заявки до первых подписанных документов — 5 дней</h2>
+      </div>
+      <div class="grid-2">
+        <div class="step reveal"><span class="step-num">01</span><div class="stack" style="gap:var(--const-spacing-04)"><h3 class="h4">Подключение — 1 день</h3><p class="p4 muted">Заводим аккаунт, выпускаем КЭП, подключаем контрагентов через роуминг.</p></div></div>
+        <div class="step reveal"><span class="step-num">02</span><div class="stack" style="gap:var(--const-spacing-04)"><h3 class="h4">Обучение — 1 день</h3><p class="p4 muted">Вебинар для команды: за 2 часа сотрудники начинают работать в системе.</p></div></div>
+        <div class="step reveal"><span class="step-num">03</span><div class="stack" style="gap:var(--const-spacing-04)"><h3 class="h4">Интеграция — 2 дня</h3><p class="p4 muted">Настраиваем обмен с 1С и вашей СЭД, переносим типовые шаблоны.</p></div></div>
+        <div class="step reveal"><span class="step-num">04</span><div class="stack" style="gap:var(--const-spacing-04)"><h3 class="h4">Запуск — 1 день</h3><p class="p4 muted">Первые документы уходят в электронном виде. Бумагу — в музей.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="page stack">
+      <div class="stack reveal" style="gap:var(--const-spacing-05)">
+        <p class="eyebrow">Тарифы</p>
+        <h2 class="h2">Прозрачные цены без скрытых платежей</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card plan stack reveal" style="gap:var(--const-spacing-05)">
+          <div class="stack" style="gap:var(--const-spacing-03)"><span class="h4">Старт</span><span class="c1 muted">для малых команд</span></div>
+          <div class="price">3 900 ₽<span class="p4 muted"> / мес</span></div>
+          <ul>
+            <li>до 5 пользователей</li>
+            <li>300 документов в месяц</li>
+            <li>КЭП и мобильная подпись</li>
+            <li>роуминг с операторами ЭДО</li>
+          </ul>
+          <a class="btn btn-secondary" href="#contact">Выбрать «Старт»</a>
+        </article>
+        <article class="card plan plan-popular stack reveal" style="gap:var(--const-spacing-05)">
+          <span class="badge-pop">Выбор клиентов</span>
+          <div class="stack" style="gap:var(--const-spacing-03)"><span class="h4">Бизнес</span><span class="c1 muted">для растющих компаний</span></div>
+          <div class="price">12 900 ₽<span class="p4 muted"> / мес</span></div>
+          <ul>
+            <li>до 25 пользователей</li>
+            <li>безлимитные документы</li>
+            <li>интеграция с 1С и СЭД</li>
+            <li>маршруты и шаблоны</li>
+            <li>приоритетная поддержка</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Выбрать «Бизнес»</a>
+        </article>
+        <article class="card plan stack reveal" style="gap:var(--const-spacing-05)">
+          <div class="stack" style="gap:var(--const-spacing-03)"><span class="h4">Корпоративный</span><span class="c1 muted">для холдингов и госсектора</span></div>
+          <div class="price">Индивидуально</div>
+          <ul>
+            <li>неограниченные пользователи</li>
+            <li>on-premise или приватное облако</li>
+            <li>SLA 99,9% и выделенная команда</li>
+            <li>аудит безопасности и КИИ</li>
+          </ul>
+          <a class="btn btn-secondary" href="#contact">Обсудить проект</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="page stack">
+      <div class="stack reveal" style="gap:var(--const-spacing-05)">
+        <p class="eyebrow">Вопросы и ответы</p>
+        <h2 class="h2">Что обычно спрашивают</h2>
+      </div>
+      <div class="reveal">
+        <div class="faq-item">
+          <button class="faq-q" type="button">Электронный документ действительно равен бумажному?<span class="chev">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Да. Документ, подписанный квалифицированной электронной подписью, равносилен бумажному с собственноручной подписью (ФЗ-63 «Об электронной подписи»). Суды принимают такие документы как доказательство.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Нужно ли нашим контрагентам переходить в ДокФлоу?<span class="chev">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Нет. Через роуминг вы обмениваетесь документами с клиентами Диадока, СБИС, Контур.Диадок и других операторов — контрагент остаётся в привычной системе.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Что если сотрудник без токена КЭП?<span class="chev">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Доступна облачная подпись: сотрудник подписывает документы с компьютера или смартфона без USB-токена. Выпуск и продление облачной КЭП — автоматически, без визита в УЦ.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Сколько занимает внедрение?<span class="chev">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Базовое подключение — 1 день, полное внедрение с интеграцией 1С и обучением — до 5 рабочих дней. Корпоративные проекты с on-premise — по отдельному плану.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Где хранятся наши документы?<span class="chev">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">В дата-центрах на территории РФ с шифрованием и резервным копированием. Для корпоративного тарифа доступна установка on-premise в вашем контуре.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="page stack">
+      <div class="stack reveal" style="gap:var(--const-spacing-05)">
+        <p class="eyebrow">Заявка</p>
+        <h2 class="h2">Получите демо на 14 дней</h2>
+        <p class="p3 muted">Оставьте контакты — менеджер свяжется в течение рабочего дня и покажет систему на ваших документах.</p>
+      </div>
+      <form class="card reveal" id="leadForm" novalidate style="max-width:640px">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">Имя *</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required />
+            <span class="err">Укажите имя</span>
+          </div>
+          <div class="field">
+            <label for="fCompany">Компания</label>
+            <input id="fCompany" name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="fEmail">Рабочий email *</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" required />
+            <span class="err">Введите корректный email</span>
+          </div>
+          <div class="field">
+            <label for="fPhone">Телефон</label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:var(--const-spacing-06)">
+          <label for="fMsg">Комментарий</label>
+          <textarea id="fMsg" name="message" rows="3" placeholder="Например: 40 сотрудников, 1С:УТ, хотим уйти от бумаги"></textarea>
+        </div>
+        <div class="row" style="margin-top:var(--const-spacing-07);justify-content:space-between">
+          <button class="btn btn-primary btn-lg" type="submit" id="submitBtn">Отправить заявку</button>
+          <span class="form-note c1">* — обязательные поля. Демо и консультация бесплатны.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="page stack" style="gap:var(--const-spacing-08)">
+    <div class="row" style="justify-content:space-between">
+      <div class="stack" style="gap:var(--const-spacing-04)">
+        <span class="h4">ДокФлоу</span>
+        <span class="c1 muted">Система юридически значимого электронного документооборота</span>
+      </div>
+      <div class="stack" style="gap:var(--const-spacing-04)">
+        <a class="p4" href="mailto:hello@docflow.example">hello@docflow.example</a>
+        <a class="p4" href="tel:+78000000000">8 800 000-00-00</a>
+      </div>
+    </div>
+    <p class="c1 muted">© 2026 ООО «ДокФлоу» · ИНН 0000000000 · Все тексты и цены на этой странице — демонстрационные заглушки. Сайт работает локально, заявки сохраняются в этом браузере.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"><span id="toastIcon">✅</span><span id="toastText">Готово</span></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Theme: toggle + persistence + ?theme=dark for verification */
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("docflow-theme"); } catch(e){}
+  var urlTheme = new URLSearchParams(location.search).get("theme");
+  var theme = urlTheme || saved || "light";
+  root.setAttribute("data-theme", theme);
+  var toggle = document.getElementById("themeToggle");
+  function syncToggle(){ toggle.textContent = root.getAttribute("data-theme")==="dark" ? "☀️" : "🌙"; }
+  syncToggle();
+  toggle.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme")==="dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("docflow-theme", next); } catch(e){}
+    syncToggle();
+  });
+
+  /* Animated counters */
+  function fmt(n){ return n.toLocaleString("ru-RU"); }
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"),10), suffix = el.getAttribute("data-suffix")||"";
+    var dur = 1600, t0 = null;
+    function tick(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t-t0)/dur, 1), eased = 1-Math.pow(1-p,3);
+      el.textContent = fmt(Math.round(target*eased)) + suffix;
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = document.querySelectorAll(".num[data-count]");
+  if("IntersectionObserver" in window){
+    var cObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ animateCount(en.target); cObs.unobserve(en.target); }});
+    },{threshold:.4});
+    counters.forEach(function(c){ cObs.observe(c); });
+  } else counters.forEach(animateCount);
+
+  /* Scroll reveal */
+  var reveals = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var rObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("visible"); rObs.unobserve(en.target); }});
+    },{threshold:.12});
+    reveals.forEach(function(r){ rObs.observe(r); });
+  } else reveals.forEach(function(r){ r.classList.add("visible"); });
+
+  /* Interactive demo */
+  var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
+  var docStatus = document.getElementById("docStatus");
+  var demoLog = document.getElementById("demoLog");
+  var demoBtn = document.getElementById("demoBtn");
+  var demoReset = document.getElementById("demoReset");
+  var timers = [];
+  var statusByStage = ["Черновик","На согласовании","Согласован","Подписан"];
+  var statusClassByStage = ["status-neutral","status-active","status-warning","status-positive"];
+  var logByStage = [
+    ["09:41 · Договор № 147 загружен, реквизиты заполнены автоматически"],
+    ["09:42 · Маршрут запущен: юрист → бухгалтер", "09:44 · Юрист: замечаний нет", "09:47 · Бухгалтер: суммы сверены с 1С"],
+    ["09:48 · Согласование завершено без замечаний"],
+    ["09:49 · Директор подписал КЭП", "09:50 · Контрагент получил документ за 30 секунд ✅"]
+  ];
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function resetDemo(){
+    clearTimers();
+    stages.forEach(function(s){ s.className = "stage"; });
+    docStatus.className = "status status-neutral";
+    docStatus.textContent = statusByStage[0];
+    demoLog.innerHTML = "";
+    demoBtn.disabled = false;
+    demoBtn.textContent = "▶ Запустить согласование";
+  }
+  function runDemo(){
+    resetDemo();
+    demoBtn.disabled = true;
+    demoBtn.textContent = "Согласование идёт…";
+    var delay = 0;
+    stages.forEach(function(st,i){
+      timers.push(setTimeout(function(){
+        stages.forEach(function(s,j){
+          if(j<i) s.className = "stage done";
+          else if(j===i) s.className = "stage active";
+        });
+        docStatus.className = "status " + statusClassByStage[i];
+        docStatus.textContent = statusByStage[i];
+        logByStage[i].forEach(function(line,k){
+          timers.push(setTimeout(function(){
+            var div = document.createElement("div");
+            div.className = "log-line";
+            var t = document.createElement("span"); t.className="t"; t.textContent = line.split(" · ")[0];
+            var tx = document.createElement("span"); tx.textContent = line.split(" · ").slice(1).join(" · ");
+            div.appendChild(t); div.appendChild(tx);
+            demoLog.appendChild(div);
+            if(i===3 && k===logByStage[3].length-1){
+              demoBtn.disabled = false;
+              demoBtn.textContent = "▶ Запустить ещё раз";
+              showToast("🎉","Документ подписан за 9 минут — вместо 3 дней курьером");
+            }
+          }, k*900));
+        });
+      }, delay));
+      delay += 900*(logByStage[i].length) + 600;
+    });
+  }
+  demoBtn.addEventListener("click", runDemo);
+  demoReset.addEventListener("click", resetDemo);
+
+  /* ROI calculator */
+  var rDocs = document.getElementById("rDocs"), rCost = document.getElementById("rCost"), rPeople = document.getElementById("rPeople");
+  var vDocs = document.getElementById("vDocs"), vCost = document.getElementById("vCost"), vPeople = document.getElementById("vPeople");
+  var calcYear = document.getElementById("calcYear"), calcHours = document.getElementById("calcHours");
+  var lastShown = 0;
+  function animateMoney(el, from, to){
+    var t0 = null, dur = 500;
+    function tick(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t-t0)/dur,1), eased = 1-Math.pow(1-p,2);
+      el.textContent = fmt(Math.round(from+(to-from)*eased)) + " ₽";
+      if(p<1) requestAnimationFrame(tick); else lastShown = to;
+    }
+    requestAnimationFrame(tick);
+  }
+  function recalc(){
+    var docs = +rDocs.value, cost = +rCost.value, people = +rPeople.value;
+    vDocs.textContent = fmt(docs); vCost.textContent = fmt(cost); vPeople.textContent = people;
+    var year = Math.round(docs*12*cost*0.8);            /* бумага, печать, доставка */
+    var hours = Math.round(docs*12*0.4 + people*8);     /* ручные операции + рутина */
+    animateMoney(calcYear, lastShown, year);
+    calcHours.textContent = "≈ " + fmt(hours) + " часов освобождается у команды в год";
+  }
+  [rDocs,rCost,rPeople].forEach(function(r){ r.addEventListener("input", recalc); });
+  recalc();
+
+  /* FAQ accordion */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q"), a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open"); o.querySelector(".faq-a").style.maxHeight = null;
+      });
+      if(!open){ item.classList.add("open"); a.style.maxHeight = a.scrollHeight + "px"; }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById("toast"), toastT = null;
+  function showToast(icon, text){
+    document.getElementById("toastIcon").textContent = icon;
+    document.getElementById("toastText").textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toast.classList.remove("show"); }, 4200);
+  }
+
+  /* Lead form: validation + localStorage */
+  var form = document.getElementById("leadForm");
+  function fieldWrap(input){ return input.closest(".field"); }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName"), email = document.getElementById("fEmail");
+    var ok = true;
+    [name,email].forEach(function(inp){
+      var bad = !inp.value.trim() || (inp===email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim()));
+      fieldWrap(inp).classList.toggle("invalid", bad);
+      inp.classList.toggle("invalid", bad);
+      if(bad) ok = false;
+    });
+    if(!ok){ showToast("⚠️","Проверьте выделенные поля"); return; }
+    var lead = {
+      name: name.value.trim(),
+      company: document.getElementById("fCompany").value.trim(),
+      email: email.value.trim(),
+      phone: document.getElementById("fPhone").value.trim(),
+      message: document.getElementById("fMsg").value.trim(),
+      date: new Date().toISOString()
+    };
+    try{
+      var leads = JSON.parse(localStorage.getItem("docflow-leads")||"[]");
+      leads.push(lead);
+      localStorage.setItem("docflow-leads", JSON.stringify(leads));
+    }catch(err){ /* localStorage недоступен — не блокируем демо */ }
+    form.reset();
+    showToast("✅","Заявка отправлена! Менеджер свяжется в течение рабочего дня (демо: заявка сохранена локально)");
+  });
+})();
+</script>
+</body>
+</html>
