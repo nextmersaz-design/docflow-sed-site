@@ -602,7 +602,7 @@ input[type="range"]{width:100%;accent-color:var(--sys-brand-MTSRed);height:28px;
       <div class="stack reveal" style="gap:var(--const-spacing-05)">
         <p class="eyebrow">ИИ-помощник</p>
         <h2 class="h2">Спросите об инструкциях Taskforce</h2>
-        <p class="p3 muted">Задайте вопрос — помощник найдёт ответ в базе знаний. История вопросов сохраняется в вашем браузере.</p>
+        <p class="p3 muted">Задайте вопрос — помощник найдёт ответ в «Руководстве пользователя MWS Taskforce» и укажет раздел-источник. История вопросов сохраняется в вашем браузере.</p>
       </div>
       <div class="chat-layout reveal">
         <div class="card chat-window">
@@ -610,11 +610,11 @@ input[type="range"]{width:100%;accent-color:var(--sys-brand-MTSRed);height:28px;
             <span class="chat-avatar">🤖</span>
             <div class="stack" style="gap:0">
               <span class="h4">Помощник Taskforce</span>
-              <span class="c1 muted">онлайн · база знаний: <span id="kbCount">0</span> записей</span>
+              <span class="c1 muted">онлайн · <span id="kbCount">0</span></span>
             </div>
           </div>
           <div class="chat-log" id="chatLog" aria-live="polite">
-            <div class="msg bot"><div class="bubble">Здравствуйте! Я помощник по инструкциям Taskforce. Спросите, например: «Как подключить своего LLM-провайдера?»</div></div>
+            <div class="msg bot"><div class="bubble">Здравствуйте! Я помощник по «Руководству пользователя MWS Taskforce». Спросите, например: «Как создать задачу?» или «Как выпустить API-токен?»</div></div>
           </div>
           <div class="chat-chips" id="chatChips"></div>
           <form class="chat-input" id="chatForm">
@@ -845,8 +845,9 @@ input[type="range"]{width:100%;accent-color:var(--sys-brand-MTSRed);height:28px;
     });
   });
 
-  /* AI assistant chat */
-  var KB = window.TASKFORCE_KB || [];
+  /* AI assistant chat: поиск по «Руководству пользователя MWS Taskforce» */
+  var DOC = window.TASKFORCE_DOC || { title: "Руководство пользователя MWS Taskforce", chunks: [] };
+  var CHUNKS = DOC.chunks || [];
   var chatForm = document.getElementById("chatForm");
   var chatInput = document.getElementById("chatInput");
   var chatLog = document.getElementById("chatLog");
@@ -855,44 +856,59 @@ input[type="range"]{width:100%;accent-color:var(--sys-brand-MTSRed);height:28px;
   var chatClearBtn = document.getElementById("chatClear");
   var HISTORY_KEY = "docflow-chat-history";
 
-  document.getElementById("kbCount").textContent = KB.length;
+  document.getElementById("kbCount").textContent = CHUNKS.length + " разделов руководства";
 
+  var STOP = {"и":1,"в":1,"во":1,"не":1,"что":1,"он":1,"на":1,"с":1,"со":1,"как":1,"а":1,"то":1,"все":1,"она":1,"так":1,"его":1,"но":1,"да":1,"ты":1,"к":1,"у":1,"же":1,"вы":1,"за":1,"бы":1,"по":1,"только":1,"ее":1,"мне":1,"было":1,"вот":1,"от":1,"меня":1,"еще":1,"нет":1,"о":1,"из":1,"ему":1,"теперь":1,"когда":1,"даже":1,"ну":1,"вдруг":1,"ли":1,"если":1,"уже":1,"или":1,"ни":1,"быть":1,"был":1,"него":1,"до":1,"вас":1,"нибудь":1,"опять":1,"уж":1,"вам":1,"ведь":1,"там":1,"потом":1,"себя":1,"ничего":1,"ей":1,"может":1,"они":1,"тут":1,"где":1,"есть":1,"надо":1,"ней":1,"для":1,"мы":1,"тебя":1,"их":1,"чем":1,"была":1,"сам":1,"чтоб":1,"без":1,"будто":1,"человек":1,"чего":1,"раз":1,"тоже":1,"себе":1,"под":1,"будет":1,"ж":1,"тогда":1,"кто":1,"этот":1,"того":1,"потому":1,"этого":1,"какой":1,"совсем":1,"ним":1,"здесь":1,"этом":1,"один":1,"почти":1,"мой":1,"тем":1,"чтобы":1,"нее":1,"были":1,"куда":1,"зачем":1,"всех":1,"никогда":1,"можно":1,"при":1,"наконец":1,"два":1,"об":1,"другой":1,"хоть":1,"после":1,"над":1,"больше":1,"тот":1,"через":1,"эти":1,"нас":1,"про":1,"всего":1,"них":1,"какая":1,"много":1,"разве":1,"три":1,"эту":1,"моя":1,"впрочем":1,"хорошо":1,"свою":1,"этой":1,"перед":1,"иногда":1,"лучше":1,"чуть":1,"том":1,"нельзя":1,"такой":1,"им":1,"более":1,"всегда":1,"конечно":1,"всю":1,"между":1,"такое":1,"почему":1,"сколько":1,"какие":1,"какая":1,"который":1,"расскажи":1};
   function norm(s){
     return String(s).toLowerCase()
       .replace(/ё/g,"е")
       .replace(/[^a-zа-я0-9\s]/gi," ")
       .replace(/\s+/g," ").trim();
   }
-  function findAnswer(q){
-    var qn = norm(q), qw = qn.split(" ").filter(function(w){ return w.length > 2; });
-    var best = null, bestScore = 0;
-    KB.forEach(function(entry){
-      var score = 0;
-      entry.keywords.forEach(function(k){
-        var kk = norm(k);
-        if(!kk) return;
-        if(qn.indexOf(kk) !== -1){ score += 2; return; }
-        for(var i=0;i<qw.length;i++){
-          var w = qw[i];
-          if(w.length > 2 && (w.indexOf(kk) !== -1 || kk.indexOf(w) !== -1)){ score += 1; break; }
-        }
-      });
-      var aq = norm(entry.question).split(" ");
-      qw.forEach(function(w){ if(aq.indexOf(w) !== -1) score += 1; });
-      if(score > bestScore){ bestScore = score; best = entry; }
-    });
-    return bestScore >= 2 ? best : null;
+  function words(s){ return norm(s).split(" ").filter(function(w){ return w.length > 2 && !STOP[w]; }); }
+  /* грубый стемминг: обрезаем окончание, чтобы «задачу» находило «задачи», «создать» — «создание» */
+  function stem(w){
+    if(w.length <= 4) return w;
+    if(w.length <= 6) return w.slice(0, 4);
+    return w.slice(0, 5);
   }
-  function addMsg(role, text, topic){
+  function findAnswer(q){
+    var qstems = words(q).map(stem);
+    if(!qstems.length) return null;
+    var best = null, bestScore = 0, second = null, secondScore = 0;
+    CHUNKS.forEach(function(ch){
+      var hmap = {}, tmap = {};
+      words(ch.h).forEach(function(w){ var s = stem(w); hmap[s] = 1; });
+      words(ch.t).forEach(function(w){ var s = stem(w); tmap[s] = (tmap[s]||0)+1; });
+      var score = 0;
+      qstems.forEach(function(s){
+        if(hmap[s]) score += 3;
+        if(tmap[s]) score += Math.min(tmap[s], 3);
+      });
+      if(score > bestScore){ second = best; secondScore = bestScore; bestScore = score; best = ch; }
+      else if(score > secondScore){ secondScore = score; second = ch; }
+    });
+    if(!best || bestScore < 3) return null;
+    var res = { text: best.t, topic: best.h };
+    if(second && secondScore >= 4) res.alsorefs = "См. также раздел: «" + second.h + "»";
+    return res;
+  }
+  function addMsg(role, text, topic, alsorefs){
     var m = document.createElement("div");
     m.className = "msg " + role;
     var b = document.createElement("div");
     b.className = "bubble";
     b.textContent = text;
+    if(alsorefs){
+      var ar = document.createElement("span");
+      ar.className = "src";
+      ar.textContent = alsorefs;
+      b.appendChild(ar);
+    }
     if(topic){
       var src = document.createElement("span");
       src.className = "src";
-      src.textContent = "Тема: " + topic;
+      src.textContent = "Источник: " + DOC.title + " — «" + topic + "»";
       b.appendChild(src);
     }
     m.appendChild(b);
@@ -958,15 +974,15 @@ input[type="range"]{width:100%;accent-color:var(--sys-brand-MTSRed);height:28px;
     var typing = addTyping();
     setTimeout(function(){
       typing.remove();
-      var entry = findAnswer(q);
-      if(entry){
-        addMsg("bot", entry.answer, entry.topic);
+      var res = findAnswer(q);
+      if(res){
+        addMsg("bot", res.text, res.topic, res.alsorefs);
         var list = loadHistory();
-        list.push({ q: q, a: entry.answer, topic: entry.topic, ts: Date.now() });
+        list.push({ q: q, a: res.text, topic: res.topic, ts: Date.now() });
         saveHistory(list);
         renderHistory();
       } else {
-        addMsg("bot", "Не нашёл ответа в базе знаний. Попробуйте переформулировать вопрос или нажмите одну из подсказок выше.");
+        addMsg("bot", "Не нашёл ответа в «Руководстве пользователя MWS Taskforce». Попробуйте переформулировать вопрос, использовать термины из инструкции (задача, навык, автопилот, PAT, квота) или нажать подсказку ниже.");
       }
     }, 700);
   }
@@ -980,12 +996,12 @@ input[type="range"]{width:100%;accent-color:var(--sys-brand-MTSRed);height:28px;
     renderHistory();
     showToast("🗑️","История вопросов очищена");
   });
-  KB.slice(0, 4).forEach(function(entry){
+  ["Как создать задачу?","Что такое навык?","Как настроить автопилот?","Как выпустить API-токен?"].forEach(function(q){
     var chip = document.createElement("button");
     chip.type = "button";
     chip.className = "chip";
-    chip.textContent = entry.question;
-    chip.addEventListener("click", function(){ sendQuestion(entry.question); });
+    chip.textContent = q;
+    chip.addEventListener("click", function(){ sendQuestion(q); });
     chatChips.appendChild(chip);
   });
   renderHistory();
